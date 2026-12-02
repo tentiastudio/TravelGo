@@ -1,0 +1,1379 @@
+/* Sistema visual compartido. Base compartida entre las páginas de TravelGo. */
+:root {
+    --tg-ink: #103b43;
+    --tg-teal: #168c88;
+    --tg-coral: #ff7849;
+    --tg-paper: #f5f3ed;
+    --tg-white: #ffffff;
+    --tg-muted: #4f6263;
+    --tg-line: #dce1dc;
+    --tg-heading: 'Manrope', sans-serif;
+    --tg-body: 'Inter', sans-serif;
+    --tg-radius-lg: 1.625rem;
+    --tg-radius-md: 1.125rem;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) {
+    background: var(--tg-paper);
+    color: var(--tg-ink);
+    font-family: var(--tg-body);
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .container {
+    --bs-gutter-x: clamp(2rem, 5vw, 3rem);
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) h1,
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) h2,
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) h3,
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .wordmark {
+    font-family: var(--tg-heading);
+    font-weight: 800;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) :focus-visible {
+    outline: 3px solid var(--tg-teal);
+    outline-offset: 4px;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .skip-link {
+    position: absolute;
+    z-index: 10;
+    top: 1rem;
+    left: 1rem;
+    padding: .75rem 1rem;
+    background: var(--tg-white);
+    color: var(--tg-ink);
+}
+
+/* Navegación y botones */
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .site-header .navbar {
+    min-height: 5.375rem;
+    padding-block: 1rem;
+    padding-inline: calc(var(--bs-gutter-x) * .5);
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: .625rem;
+    color: var(--tg-ink);
+    font-size: 1.625rem;
+    letter-spacing: -.085em;
+    text-decoration: none;
+    line-height: 1;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .wordmark-accent {
+    color: #137975;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .brand-mark {
+    display: grid;
+    width: 2.375rem;
+    height: 2.375rem;
+    place-items: center;
+    border-radius: .75rem;
+    background: var(--tg-ink);
+    color: var(--tg-white);
+    font-size: 1rem;
+    letter-spacing: 0;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .brand-mark .bi {
+    transform: rotate(38deg);
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .navbar-nav {
+    gap: clamp(.125rem, 1.4vw, 1.4rem);
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .navbar .nav-link {
+    position: relative;
+    color: var(--tg-muted);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .navbar .nav-link:hover,
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .navbar .nav-link.active {
+    color: var(--tg-ink);
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .navbar .nav-link.active::after {
+    position: absolute;
+    right: .5rem;
+    bottom: .15rem;
+    left: .5rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--tg-coral);
+    content: '';
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .navbar-toggler {
+    border-color: #bac9c5;
+    border-radius: .7rem;
+    padding: .45rem .6rem;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .tg-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .7rem;
+    min-height: 3.25rem;
+    padding: .75rem 1.25rem;
+    border-radius: 100vw;
+    font-size: .875rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .tg-button-outline {
+    --bs-btn-color: var(--tg-ink);
+    --bs-btn-border-color: #b8c8c3;
+    --bs-btn-hover-color: var(--tg-white);
+    --bs-btn-hover-bg: var(--tg-ink);
+    --bs-btn-hover-border-color: var(--tg-ink);
+    --bs-btn-active-color: var(--tg-white);
+    --bs-btn-active-bg: var(--tg-ink);
+    --bs-btn-active-border-color: var(--tg-ink);
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .tg-button-accent {
+    --bs-btn-color: #172e30;
+    --bs-btn-bg: var(--tg-coral);
+    --bs-btn-border-color: var(--tg-coral);
+    --bs-btn-hover-color: #172e30;
+    --bs-btn-hover-bg: #ff936e;
+    --bs-btn-hover-border-color: #ff936e;
+    --bs-btn-active-color: #172e30;
+    --bs-btn-active-bg: #ff936e;
+    --bs-btn-active-border-color: #ff936e;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .tg-button-primary {
+    --bs-btn-color: var(--tg-white);
+    --bs-btn-bg: var(--tg-ink);
+    --bs-btn-border-color: var(--tg-ink);
+    --bs-btn-hover-color: var(--tg-white);
+    --bs-btn-hover-bg: #116b68;
+    --bs-btn-hover-border-color: #116b68;
+    --bs-btn-active-color: var(--tg-white);
+    --bs-btn-active-bg: #116b68;
+    --bs-btn-active-border-color: #116b68;
+}
+
+/* Carrusel de portada y formulario superpuesto */
+.travelgo-home .hero {
+    position: relative;
+    display: flex;
+    min-height: clamp(32rem, 42vw, 39rem);
+    align-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--tg-radius-lg);
+    background: var(--tg-ink);
+    color: var(--tg-white);
+}
+
+.travelgo-home .hero .carousel-inner,
+.travelgo-home .hero::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.travelgo-home .hero .carousel-inner {
+    z-index: -2;
+}
+
+.travelgo-home .hero .carousel-item {
+    height: 100%;
+}
+
+.travelgo-home .hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% 50%;
+}
+
+.travelgo-home .hero::after {
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(8, 35, 41, .93), rgba(8, 35, 41, .72) 42%, rgba(8, 35, 41, .52) 67%, transparent 100%),
+        linear-gradient(0deg, rgba(8, 35, 41, .35), transparent 32%);
+    content: '';
+}
+
+.travelgo-home .hero-content {
+    padding: 3rem clamp(2rem, 5.3vw, 5rem) 7rem;
+}
+
+.travelgo-home .hero h1 {
+    max-width: 11em;
+    margin: 0 0 1.2rem;
+    font-size: clamp(2.8rem, 5.3vw, 5rem);
+    line-height: 1.015;
+    letter-spacing: -.066em;
+    text-wrap: balance;
+}
+
+.travelgo-home .hero h1 span {
+    display: block;
+}
+
+.travelgo-home .hero-content p {
+    max-width: 28rem;
+    margin: 0 0 1.75rem;
+    color: #f4f8f4;
+    font-size: clamp(1rem, 1.65vw, 1.125rem);
+    line-height: 1.65;
+}
+
+.travelgo-home .hero-ui {
+    position: absolute;
+    right: 2rem;
+    bottom: 5.6rem;
+    left: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .45rem 1rem;
+}
+
+.travelgo-home .hero-location {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin: 0;
+    padding: .38rem .7rem;
+    border: 1px solid #ffffff60;
+    border-radius: 100vw;
+    background: #102f35b8;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.travelgo-home .search-panel {
+    position: relative;
+    width: min(67rem, calc(100% - 4rem));
+    margin: -4.15rem auto 0;
+    padding: 1.45rem 1.65rem 1.6rem;
+    border: 1px solid #e2e6df;
+    border-radius: var(--tg-radius-md);
+    background: var(--tg-white);
+    box-shadow: 0 18px 45px #103b4312;
+    scroll-margin-top: 1rem;
+}
+
+.travelgo-home .search-panel h2 {
+    margin: 0 0 .9rem;
+    font-size: 1.22rem;
+    letter-spacing: -.036em;
+}
+
+.travelgo-home .search-panel .form-label {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    margin-bottom: .4rem;
+    font-size: .79rem;
+    font-weight: 700;
+}
+
+.travelgo-home .search-panel .form-label .bi {
+    color: #137975;
+}
+
+.travelgo-home .search-panel .form-control,
+.travelgo-home .search-panel .form-select {
+    min-height: 3.25rem;
+    border-color: #d7dfd9;
+    border-radius: .7rem;
+    background-color: #f9faf7;
+    color: var(--tg-ink);
+    font-size: .875rem;
+}
+
+/* Encabezados y tarjetas editoriales */
+.travelgo-home .section-spacing {
+    padding-block: clamp(3.75rem, 6vw, 6rem);
+}
+
+.travelgo-home .section-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 1.75rem;
+}
+
+.travelgo-home .section-header h2 {
+    margin: 0 0 .5rem;
+    font-size: clamp(2.125rem, 4vw, 3.35rem);
+    line-height: 1.08;
+    letter-spacing: -.065em;
+}
+
+.travelgo-home .section-header p,
+.travelgo-home .package-card .card-text {
+    margin: 0;
+    color: var(--tg-muted);
+    line-height: 1.65;
+}
+
+.travelgo-home .section-link,
+.travelgo-home .package-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: start;
+    gap: .55rem;
+    color: var(--tg-ink);
+    font-size: .875rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.travelgo-home .section-link {
+    align-self: end;
+    flex: 0 0 auto;
+    padding-block: .45rem;
+    border-bottom: 1px solid #8eada6;
+}
+
+.travelgo-home .section-link:hover,
+.travelgo-home .package-link:hover {
+    color: #137975;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+
+.travelgo-home .search-status {
+    width: fit-content;
+    margin: 0 0 1.25rem;
+    padding: .7rem 1rem;
+    border-left: 3px solid var(--tg-teal);
+    border-radius: .25rem;
+    background: #e4efeb;
+    font-size: .9rem;
+    scroll-margin-block: 1.5rem;
+}
+
+.travelgo-home .destination-card {
+    position: relative;
+    min-height: 17rem;
+    aspect-ratio: 4 / 5;
+    isolation: isolate;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--tg-radius-md);
+    background: var(--tg-ink);
+    color: var(--tg-white);
+}
+
+.travelgo-home .destination-card img,
+.travelgo-home .destination-card::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.travelgo-home .destination-card img {
+    z-index: -2;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.travelgo-home .destination-card::after {
+    z-index: -1;
+    background: linear-gradient(0deg, #0a242be8, #0a242b65 35%, transparent 65%);
+    content: '';
+}
+
+.travelgo-home .destination-card:hover img {
+    transform: scale(1.045);
+}
+
+.travelgo-home .destination-card .card-body {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: .7rem;
+    padding: 1.15rem;
+}
+
+.travelgo-home .destination-country {
+    margin: 0 0 .15rem;
+    color: #ecf4ee;
+    font-size: .76rem;
+    font-weight: 600;
+}
+
+.travelgo-home .destination-card .card-title {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.15rem);
+    line-height: 1.1;
+    letter-spacing: -.05em;
+}
+
+.travelgo-home .destination-link {
+    display: grid;
+    flex: 0 0 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border: 1px solid #ffffff80;
+    border-radius: 50%;
+    background: #102d3870;
+    color: var(--tg-white);
+}
+
+.travelgo-home .destination-card:hover .destination-link {
+    background: var(--tg-white);
+    color: var(--tg-ink);
+}
+
+.travelgo-home .destination-link:focus-visible {
+    outline-color: var(--tg-white);
+}
+
+.travelgo-home .package-section {
+    border-top: 1px solid #dce5db;
+    background: #eaf0e9;
+}
+
+.travelgo-home .package-card {
+    overflow: hidden;
+    border: 1px solid var(--tg-line);
+    border-radius: var(--tg-radius-md);
+    background: var(--tg-white);
+    color: var(--tg-ink);
+}
+
+.travelgo-home .package-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.72;
+    object-fit: cover;
+}
+
+.travelgo-home .package-card .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.1rem, 2vw, 1.65rem);
+}
+
+.travelgo-home .package-details {
+    margin: 0 0 .6rem;
+    color: #286862;
+    font-size: .775rem;
+    font-weight: 700;
+}
+
+.travelgo-home .package-card .card-title {
+    margin-bottom: .5rem;
+    font-size: 1.55rem;
+    letter-spacing: -.05em;
+}
+
+.travelgo-home .package-card .card-text {
+    margin-bottom: 1.2rem;
+    font-size: .9rem;
+}
+
+.travelgo-home .package-link {
+    margin-top: auto;
+}
+
+/* Pie de página */
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .site-footer {
+    padding-block: 3.25rem 1.35rem;
+    background: var(--tg-ink);
+    color: #e0eeea;
+    font-size: .875rem;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .site-footer .wordmark {
+    margin-bottom: 1rem;
+    color: var(--tg-white);
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .site-footer .wordmark-accent {
+    color: #8fe0d4;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .site-footer .brand-mark {
+    background: var(--tg-coral);
+    color: var(--tg-ink);
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .site-footer h2 {
+    margin: 0 0 .8rem;
+    color: var(--tg-white);
+    font-size: 1rem;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .site-footer p {
+    max-width: 17rem;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .site-footer address,
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .site-footer li {
+    margin-bottom: .35rem;
+    line-height: 1.65;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .site-footer a:not(.wordmark) {
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .site-footer a:hover:not(.wordmark) {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .footer-bottom {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .85rem 1.5rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #ffffff30;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .photo-credits {
+    font-size: .765rem;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .photo-credits summary {
+    cursor: pointer;
+}
+
+:is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .photo-credits ul {
+    margin-block: .7rem .4rem;
+}
+
+/* Adaptaciones para tablets, teléfonos y preferencias de movimiento */
+@media (max-width: 991.98px) {
+    :is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .site-header .navbar {
+        min-height: 4.5rem;
+    }
+
+    :is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .navbar-collapse {
+        padding-block: .9rem .25rem;
+    }
+
+    :is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .navbar .nav-link.active::after {
+        right: auto;
+        left: 0;
+        width: 1.5rem;
+    }
+
+    :is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .navbar-collapse .tg-button {
+        margin-top: .75rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .travelgo-home .hero {
+        min-height: 34rem;
+        align-items: end;
+        border-radius: var(--tg-radius-md);
+    }
+
+    .travelgo-home .hero-image {
+        object-position: 66% 50%;
+    }
+
+    .travelgo-home .hero::after {
+        background: linear-gradient(0deg, #082329f5 5%, #082329c4 70%, #08232924 100%);
+    }
+
+    .travelgo-home .hero-content {
+        padding: 2rem 1.2rem 7rem;
+    }
+
+    .travelgo-home .hero h1 {
+        font-size: clamp(2.45rem, 9.4vw, 3.15rem);
+    }
+
+    .travelgo-home .hero-content p {
+        margin-bottom: 1.2rem;
+    }
+
+    .travelgo-home .hero-ui {
+        right: 1rem;
+        bottom: 1rem;
+        left: 1rem;
+    }
+
+    .travelgo-home .search-panel {
+        width: 100%;
+        margin-top: .9rem;
+        padding: 1.15rem;
+    }
+
+    .travelgo-home .section-header {
+        display: block;
+    }
+
+    .travelgo-home .section-link {
+        margin-top: .75rem;
+    }
+
+    .travelgo-home .destination-card {
+        min-height: 14.5rem;
+        aspect-ratio: 1.12;
+    }
+
+    :is(.travelgo-home, .travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .footer-bottom {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .travelgo-home *,
+    .travelgo-home *::before,
+    .travelgo-home *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+/* Catálogo de destinos */
+:is(.travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .catalog-main {
+    padding-block: clamp(2rem, 5vw, 4.5rem) clamp(4rem, 7vw, 6rem);
+}
+
+:is(.travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .catalog-intro {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 2.5rem;
+    margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+:is(.travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .catalog-intro h1 {
+    margin: 0;
+    font-size: clamp(2.85rem, 6vw, 5rem);
+    letter-spacing: -.066em;
+    line-height: 1;
+    text-wrap: balance;
+}
+
+:is(.travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .catalog-intro p {
+    max-width: 24rem;
+    margin: 0 0 .15rem;
+    color: var(--tg-muted);
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+    line-height: 1.6;
+}
+
+.travelgo-catalog .catalog-toolbar:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem 2rem;
+    align-items: end;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--tg-line);
+    border-radius: var(--tg-radius-md);
+    background: var(--tg-white);
+    box-shadow: 0 12px 28px #103b430b;
+}
+
+.travelgo-catalog .catalog-search {
+    max-width: 27rem;
+}
+
+.travelgo-catalog .catalog-search .form-label,
+.travelgo-catalog .catalog-categories legend {
+    margin-bottom: .45rem;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.travelgo-catalog .catalog-search-field {
+    position: relative;
+}
+
+.travelgo-catalog .catalog-search-field .bi {
+    position: absolute;
+    top: 50%;
+    left: .9rem;
+    color: #137975;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.travelgo-catalog .catalog-search-field .form-control {
+    min-height: 2.85rem;
+    padding-left: 2.45rem;
+    border-color: var(--tg-line);
+    border-radius: .7rem;
+    background: #f9faf7;
+    color: var(--tg-ink);
+}
+
+.travelgo-catalog .catalog-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+}
+
+.travelgo-catalog .catalog-option {
+    --bs-btn-color: var(--tg-ink);
+    --bs-btn-border-color: var(--tg-line);
+    --bs-btn-hover-color: var(--tg-ink);
+    --bs-btn-hover-border-color: #96b4ad;
+    --bs-btn-hover-bg: #eef4ef;
+    --bs-btn-active-color: var(--tg-white);
+    --bs-btn-active-bg: var(--tg-ink);
+    --bs-btn-active-border-color: var(--tg-ink);
+    padding: .65rem clamp(.8rem, 1.6vw, 1.1rem);
+    border-radius: 100vw;
+    font-size: .875rem;
+    font-weight: 700;
+}
+
+.travelgo-catalog .btn-check:focus-visible + .catalog-option {
+    outline: 3px solid var(--tg-teal);
+    outline-offset: 3px;
+}
+
+:is(.travelgo-catalog, .travelgo-packages) .catalog-count {
+    margin: 1.65rem 0 .85rem;
+    color: var(--tg-muted);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.travelgo-catalog [data-catalogo-tarjeta] {
+    scroll-margin-block: 1.25rem;
+}
+
+.travelgo-catalog .catalog-card {
+    overflow: hidden;
+    border: 1px solid var(--tg-line);
+    border-radius: var(--tg-radius-md);
+    background: var(--tg-white);
+    color: var(--tg-ink);
+}
+
+.travelgo-catalog .catalog-card-media {
+    position: relative;
+}
+
+.travelgo-catalog .catalog-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.travelgo-catalog #tokio img {
+    object-position: center 28%;
+}
+
+.travelgo-catalog .catalog-tag {
+    position: absolute;
+    top: .8rem;
+    left: .8rem;
+    padding: .35rem .7rem;
+    border-radius: 100vw;
+    background: var(--tg-paper);
+    color: var(--tg-ink);
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.travelgo-catalog .catalog-card .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: clamp(1rem, 1.8vw, 1.4rem);
+}
+
+:is(.travelgo-catalog, .travelgo-packages) .catalog-country {
+    margin-bottom: .35rem;
+    color: #286862;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.travelgo-catalog .catalog-card .card-title {
+    margin-bottom: .6rem;
+    font-size: clamp(1.55rem, 2.4vw, 1.9rem);
+    letter-spacing: -.05em;
+}
+
+.travelgo-catalog .catalog-card .card-text,
+:is(.travelgo-catalog, .travelgo-packages) .catalog-empty p {
+    color: var(--tg-muted);
+    font-size: .9rem;
+    line-height: 1.65;
+}
+
+.travelgo-catalog .catalog-card .tg-button {
+    margin-top: auto;
+}
+
+:is(.travelgo-catalog, .travelgo-packages) .catalog-empty {
+    padding: clamp(2rem, 5vw, 4rem) 1rem;
+    border: 1px dashed #b8c8c3;
+    border-radius: var(--tg-radius-md);
+    background: #f9faf7;
+    text-align: center;
+}
+
+:is(.travelgo-catalog, .travelgo-packages) .catalog-empty > .bi {
+    display: block;
+    margin-bottom: .65rem;
+    color: #137975;
+    font-size: 1.5rem;
+}
+
+:is(.travelgo-catalog, .travelgo-packages) .catalog-empty h3 {
+    font-size: 1.4rem;
+    letter-spacing: -.035em;
+}
+
+@media (max-width: 767.98px) {
+    :is(.travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .catalog-intro {
+        display: block;
+    }
+
+    :is(.travelgo-catalog, .travelgo-packages, .travelgo-booking, .travelgo-contact) .catalog-intro p {
+        margin-top: .9rem;
+    }
+
+    .travelgo-catalog .catalog-toolbar:not([hidden]) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Catálogo de paquetes */
+.travelgo-packages .package-results {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    margin-bottom: 1.15rem;
+    padding-top: .9rem;
+    border-top: 1px solid var(--tg-line);
+}
+
+.travelgo-packages .package-results .catalog-count {
+    margin: 0;
+}
+
+.travelgo-packages .package-results a {
+    color: var(--tg-ink);
+    font-size: .875rem;
+    font-weight: 700;
+    text-underline-offset: .25em;
+}
+
+.travelgo-packages .package-results a:hover {
+    color: #137975;
+}
+
+.travelgo-packages #lista-paquetes > .col {
+    scroll-margin-block: 1.25rem;
+}
+
+.travelgo-packages .travel-package-card {
+    overflow: hidden;
+    border: 1px solid var(--tg-line);
+    border-radius: var(--tg-radius-md);
+    background: var(--tg-white);
+    color: var(--tg-ink);
+}
+
+.travelgo-packages .travel-package-media {
+    position: relative;
+}
+
+.travelgo-packages .travel-package-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.68;
+    object-fit: cover;
+}
+
+.travelgo-packages .travel-package-duration {
+    position: absolute;
+    right: .85rem;
+    bottom: .85rem;
+    padding: .4rem .72rem;
+    border-radius: 100vw;
+    background: var(--tg-paper);
+    color: var(--tg-ink);
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.travelgo-packages .travel-package-card .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.travelgo-packages .travel-package-destination {
+    margin-bottom: .42rem;
+    color: #286862;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.travelgo-packages .travel-package-card .card-title {
+    margin-bottom: 1rem;
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+    letter-spacing: -.055em;
+    line-height: 1.12;
+}
+
+.travelgo-packages .travel-package-includes {
+    margin-bottom: .45rem;
+    font-size: .875rem;
+    font-weight: 700;
+}
+
+.travelgo-packages .travel-package-services {
+    margin-bottom: 1.25rem;
+    color: var(--tg-muted);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+
+.travelgo-packages .travel-package-services li {
+    display: flex;
+    align-items: baseline;
+    gap: .48rem;
+    margin-bottom: .28rem;
+}
+
+.travelgo-packages .travel-package-services .bi {
+    color: #137975;
+}
+
+.travelgo-packages .travel-package-booking {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .85rem .65rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--tg-line);
+}
+
+.travelgo-packages .travel-package-price {
+    margin: 0;
+    line-height: 1.15;
+}
+
+.travelgo-packages .travel-package-price strong {
+    font-family: var(--tg-heading);
+    font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -.055em;
+    font-variant-numeric: tabular-nums;
+}
+
+.travelgo-packages .travel-package-price span {
+    font-size: .7rem;
+    font-weight: 700;
+}
+
+.travelgo-packages .travel-package-price small {
+    display: block;
+    margin-top: .22rem;
+    color: var(--tg-muted);
+    font-size: .75rem;
+}
+
+.travelgo-packages .travel-package-booking .tg-button {
+    min-height: 2.75rem;
+    padding-inline: .9rem;
+}
+
+/* Simulación de reservación */
+.travelgo-booking .booking-layout[hidden] {
+    display: none;
+}
+
+.travelgo-contact .contact-form-panel,
+.travelgo-booking .booking-form-panel,
+.travelgo-contact .contact-info,
+.travelgo-booking .booking-summary {
+    border: 1px solid var(--tg-line);
+    border-radius: var(--tg-radius-md);
+    box-shadow: 0 12px 28px #103b430b;
+}
+
+.travelgo-contact .contact-form-panel,
+.travelgo-booking .booking-form-panel {
+    padding: clamp(1.15rem, 3vw, 2.15rem);
+    background: var(--tg-white);
+}
+
+.travelgo-contact .contact-layout h2,
+.travelgo-booking .booking-layout h2 {
+    margin-bottom: .5rem;
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    letter-spacing: -.045em;
+    line-height: 1.18;
+}
+
+.travelgo-contact .contact-note,
+.travelgo-booking .booking-note {
+    margin-bottom: 1.5rem;
+    color: var(--tg-muted);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+.travelgo-contact .contact-form-panel .alert > .bi,
+.travelgo-booking .booking-form-panel .alert > .bi {
+    margin-right: .3rem;
+}
+
+.travelgo-booking .booking-group + .booking-group {
+    margin-top: 1.5rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--tg-line);
+}
+
+.travelgo-booking .booking-group legend {
+    margin-bottom: .8rem;
+    font-family: var(--tg-heading);
+    font-size: 1.125rem;
+    font-weight: 800;
+}
+
+.travelgo-contact .form-label,
+.travelgo-booking .form-label {
+    margin-bottom: .4rem;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.travelgo-contact .contact-form-panel :where(.form-control),
+.travelgo-booking .booking-form-panel :where(.form-control, .form-select) {
+    min-height: 3rem;
+    border-color: #d7dfd9;
+    border-radius: .7rem;
+    background-color: #f9faf7;
+    color: var(--tg-ink);
+}
+
+.travelgo-contact .contact-submit,
+.travelgo-booking .booking-submit {
+    margin-top: 1.6rem;
+}
+
+.travelgo-contact .contact-info,
+.travelgo-booking .booking-summary {
+    overflow: hidden;
+    border-color: var(--tg-ink);
+    background: var(--tg-ink);
+    color: var(--tg-white);
+}
+
+.travelgo-contact .contact-info-photo,
+.travelgo-booking .booking-summary-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.5;
+    object-fit: cover;
+    object-position: center 48%;
+}
+
+.travelgo-contact .contact-info-body,
+.travelgo-booking .booking-summary-body {
+    padding: clamp(1.15rem, 3vw, 1.8rem);
+}
+
+.travelgo-booking .booking-details {
+    margin: 1.1rem 0;
+}
+
+.travelgo-booking .booking-details > div:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: baseline;
+    gap: .75rem;
+    padding-block: .65rem;
+    border-bottom: 1px solid #ffffff32;
+}
+
+.travelgo-booking .booking-details dt,
+.travelgo-booking .booking-details dd {
+    font-size: .875rem;
+}
+
+.travelgo-booking .booking-details dt {
+    color: #d5e7e2;
+    font-weight: 500;
+}
+
+.travelgo-booking .booking-details dt .bi {
+    margin-right: .2rem;
+    color: #8fe0d4;
+}
+
+.travelgo-booking .booking-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-align: right;
+    font-weight: 700;
+}
+
+.travelgo-booking .booking-total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .35rem 1rem;
+}
+
+.travelgo-booking .booking-total label {
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.travelgo-booking .booking-total output {
+    max-width: 100%;
+    color: #ff9a75;
+    font-family: var(--tg-heading);
+    font-size: clamp(1.65rem, 3vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -.05em;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+    .travelgo-contact .contact-submit,
+    .travelgo-booking .booking-submit {
+        width: 100%;
+    }
+}
+
+/* Información lateral de contacto */
+.travelgo-contact .contact-info-body > p {
+    color: #d5e7e2;
+    font-size: .9rem;
+}
+
+.travelgo-contact textarea.form-control {
+    resize: vertical;
+}
+
+.travelgo-contact .contact-details {
+    margin: 1.2rem 0 0;
+}
+
+.travelgo-contact .contact-details > div {
+    display: grid;
+    grid-template-columns: 1.7rem minmax(0, 1fr);
+    column-gap: .65rem;
+    padding-block: .7rem;
+    border-top: 1px solid #ffffff32;
+}
+
+.travelgo-contact .contact-details dt {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    font-size: .875rem;
+    font-weight: 700;
+}
+
+.travelgo-contact .contact-details dt .bi {
+    color: #8fe0d4;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.travelgo-contact .contact-details dd {
+    grid-column: 2;
+    margin: .2rem 0 0;
+    color: #d5e7e2;
+    font-size: .875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.travelgo-contact .contact-details address {
+    margin: 0;
+}
+
+/* Controles del carrusel y secciones editoriales de la portada */
+.travelgo-home .hero-controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .15rem;
+    border: 1px solid #ffffff60;
+    border-radius: 100vw;
+    background: #102f35e8;
+}
+
+.travelgo-home .hero-control {
+    display: inline-flex;
+    min-width: 2.4rem;
+    min-height: 2.4rem;
+    align-items: center;
+    justify-content: center;
+    gap: .2rem;
+    border: 0;
+    border-radius: 100vw;
+    background: transparent;
+    color: var(--tg-white);
+    font-size: .875rem;
+}
+
+.travelgo-home .hero-playback {
+    padding-inline: .6rem;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.travelgo-home .hero-control:hover {
+    background: #ffffff26;
+}
+
+.travelgo-home .hero-controls :focus-visible {
+    outline-color: var(--tg-white);
+    outline-offset: 1px;
+}
+
+.travelgo-home .hero-indicators {
+    position: static;
+    align-items: center;
+    margin: 0;
+}
+
+.travelgo-home .hero-indicators [data-bs-target] {
+    position: relative;
+    width: 1.5rem;
+    height: 2rem;
+    margin: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    opacity: 1;
+}
+
+.travelgo-home .hero-indicators [data-bs-target]::after {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: .5rem;
+    height: .5rem;
+    border: 1px solid var(--tg-white);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    content: '';
+}
+
+.travelgo-home .hero-indicators .active::after {
+    background: var(--tg-white);
+}
+
+.travelgo-home .promotion-media {
+    position: relative;
+}
+
+.travelgo-home .promotion-discount {
+    position: absolute;
+    top: .9rem;
+    left: .9rem;
+    padding: .35rem .7rem;
+    border-radius: 100vw;
+    background: var(--tg-coral);
+    color: var(--tg-ink);
+    font-size: .8rem;
+    font-weight: 800;
+}
+
+.travelgo-home .promotion-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .3rem .8rem;
+    margin: .4rem 0 1.2rem;
+}
+
+.travelgo-home .promotion-price p {
+    margin: 0;
+    color: var(--tg-muted);
+    font-size: .875rem;
+}
+
+.travelgo-home .promotion-price strong {
+    color: var(--tg-ink);
+    font-family: var(--tg-heading);
+    font-size: clamp(1.6rem, 2.6vw, 2.05rem);
+    font-weight: 800;
+    letter-spacing: -.045em;
+}
+
+.travelgo-home .promotion-card .tg-button {
+    align-self: start;
+    margin-top: auto;
+}
+
+.travelgo-home .testimonial-section {
+    background: #eaf0e9;
+}
+
+.travelgo-home .testimonial-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    padding: clamp(1.2rem, 2.6vw, 1.8rem);
+    border: 1px solid var(--tg-line);
+    border-radius: var(--tg-radius-md);
+    background: var(--tg-white);
+}
+
+.travelgo-home .testimonial-rating {
+    margin: 0;
+    color: #137975;
+    letter-spacing: .15em;
+}
+
+.travelgo-home .testimonial-card blockquote {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.travelgo-home .testimonial-card figcaption {
+    display: grid;
+    gap: .2rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--tg-line);
+}
+
+.travelgo-home .testimonial-card figcaption span {
+    color: var(--tg-muted);
+    font-size: .875rem;
+}

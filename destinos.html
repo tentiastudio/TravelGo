@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Descubre ocho destinos turísticos de TravelGo y explora sus paquetes por categoría.">
+    <title>Destinos | TravelGo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="travelgo-catalog">
+    <a class="visually-hidden-focusable skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg container" aria-label="Navegación principal">
+            <a class="navbar-brand wordmark" href="index.html">
+                <span class="brand-mark"><i class="bi bi-airplane-fill" aria-hidden="true"></i></span>
+                <span>Travel<span class="wordmark-accent">Go</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Alternar menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu-principal">
+                <ul class="navbar-nav mx-lg-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="destinos.html">Destinos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="paquetes.html">Paquetes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reservaciones.html">Reservaciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+                <a class="btn tg-button tg-button-outline" href="index.html#buscador">Planea tu viaje <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container catalog-main" id="contenido" data-catalogo-destinos>
+        <header class="catalog-intro">
+            <h1>Destinos turísticos</h1>
+            <p>Del Caribe mexicano a las calles de Tokio, encuentra el lugar de tu próximo viaje.</p>
+        </header>
+
+        <!-- El catálogo se puede recorrer sin JavaScript. Los filtros se habilitan al cargar app.js. -->
+        <section aria-labelledby="titulo-catalogo">
+            <h2 class="visually-hidden" id="titulo-catalogo">Catálogo de destinos</h2>
+            <div class="catalog-toolbar" data-catalogo-controles hidden>
+                <div class="catalog-search">
+                    <label class="form-label" for="buscar-destino">Buscar por nombre</label>
+                    <div class="catalog-search-field">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input class="form-control" type="search" id="buscar-destino" placeholder="Ej. Cancún" aria-controls="lista-destinos">
+                    </div>
+                </div>
+                <fieldset class="catalog-categories">
+                    <legend>Categoría</legend>
+                    <div class="catalog-options">
+                        <input class="btn-check" type="radio" name="categoria" id="filtro-todos" value="todos" autocomplete="off" checked>
+                        <label class="btn catalog-option" for="filtro-todos">Todos</label>
+                        <input class="btn-check" type="radio" name="categoria" id="filtro-playa" value="playa" autocomplete="off">
+                        <label class="btn catalog-option" for="filtro-playa">Playa</label>
+                        <input class="btn-check" type="radio" name="categoria" id="filtro-ciudad" value="ciudad" autocomplete="off">
+                        <label class="btn catalog-option" for="filtro-ciudad">Ciudad</label>
+                        <input class="btn-check" type="radio" name="categoria" id="filtro-cultural" value="cultural" autocomplete="off">
+                        <label class="btn catalog-option" for="filtro-cultural">Cultural</label>
+                    </div>
+                </fieldset>
+            </div>
+
+            <p class="catalog-count" id="total-destinos" role="status">8 destinos</p>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-xl-4" id="lista-destinos">
+                <div class="col" id="cancun" data-catalogo-tarjeta data-categoria="playa">
+                    <article class="card catalog-card h-100">
+                        <div class="catalog-card-media">
+                            <img class="card-img-top" src="img/cancun.webp" alt="Olas turquesa en una playa de Cancún" width="950" height="633" loading="lazy">
+                            <span class="catalog-tag">Playa</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="catalog-country"><i class="bi bi-geo-alt" aria-hidden="true"></i> México</p>
+                            <h3 class="card-title">Cancún</h3>
+                            <p class="card-text">Nada en el Caribe y recorre cenotes de agua cristalina en la península de Yucatán.</p>
+                            <a class="btn tg-button tg-button-outline" href="paquetes.html?destino=cancun" aria-label="Ver paquetes para Cancún">Ver paquetes <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col" id="los-cabos" data-catalogo-tarjeta data-categoria="playa">
+                    <article class="card catalog-card h-100">
+                        <div class="catalog-card-media">
+                            <img class="card-img-top" src="img/los-cabos.webp" alt="Formaciones rocosas en Cabo San Lucas vistas desde el mar" width="900" height="506" loading="lazy">
+                            <span class="catalog-tag">Playa</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="catalog-country"><i class="bi bi-geo-alt" aria-hidden="true"></i> México</p>
+                            <h3 class="card-title">Los Cabos</h3>
+                            <p class="card-text">Navega hacia El Arco y contempla el encuentro del desierto con el mar de Cortés.</p>
+                            <a class="btn tg-button tg-button-outline" href="paquetes.html?destino=los-cabos" aria-label="Ver paquetes para Los Cabos">Ver paquetes <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col" id="paris" data-catalogo-tarjeta data-categoria="ciudad">
+                    <article class="card catalog-card h-100">
+                        <div class="catalog-card-media">
+                            <img class="card-img-top" src="img/paris.webp" alt="La Torre Eiffel sobre los tejados de París" width="820" height="1230" loading="lazy">
+                            <span class="catalog-tag">Ciudad</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="catalog-country"><i class="bi bi-geo-alt" aria-hidden="true"></i> Francia</p>
+                            <h3 class="card-title">París</h3>
+                            <p class="card-text">Cruza el Sena a pie y haz una pausa en los cafés y librerías de sus barrios.</p>
+                            <a class="btn tg-button tg-button-outline" href="paquetes.html?destino=paris" aria-label="Ver paquetes para París">Ver paquetes <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col" id="tokio" data-catalogo-tarjeta data-categoria="ciudad">
+                    <article class="card catalog-card h-100">
+                        <div class="catalog-card-media">
+                            <img class="card-img-top" src="img/tokio.webp" alt="La Torre de Tokio iluminada de noche" width="820" height="1228" loading="lazy">
+                            <span class="catalog-tag">Ciudad</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="catalog-country"><i class="bi bi-geo-alt" aria-hidden="true"></i> Japón</p>
+                            <h3 class="card-title">Tokio</h3>
+                            <p class="card-text">Pasa de los neones de Shibuya a las calles de Asakusa y sus templos.</p>
+                            <a class="btn tg-button tg-button-outline" href="paquetes.html?destino=tokio" aria-label="Ver paquetes para Tokio">Ver paquetes <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col" id="nueva-york" data-catalogo-tarjeta data-categoria="ciudad">
+                    <article class="card catalog-card h-100">
+                        <div class="catalog-card-media">
+                            <img class="card-img-top" src="img/nueva-york.webp" alt="Rascacielos de Manhattan junto al río Hudson" width="900" height="580" loading="lazy">
+                            <span class="catalog-tag">Ciudad</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="catalog-country"><i class="bi bi-geo-alt" aria-hidden="true"></i> Estados Unidos</p>
+                            <h3 class="card-title">Nueva York</h3>
+                            <p class="card-text">Recorre Manhattan entre rascacielos, museos y los senderos de Central Park.</p>
+                            <a class="btn tg-button tg-button-outline" href="paquetes.html?destino=nueva-york" aria-label="Ver paquetes para Nueva York">Ver paquetes <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col" id="roma" data-catalogo-tarjeta data-categoria="cultural">
+                    <article class="card catalog-card h-100">
+                        <div class="catalog-card-media">
+                            <img class="card-img-top" src="img/europa-clasica.webp" alt="El Coliseo de Roma al atardecer" width="1000" height="626" loading="lazy">
+                            <span class="catalog-tag">Cultural</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="catalog-country"><i class="bi bi-geo-alt" aria-hidden="true"></i> Italia</p>
+                            <h3 class="card-title">Roma</h3>
+                            <p class="card-text">Camina entre ruinas imperiales, fuentes barrocas y plazas llenas de vida.</p>
+                            <a class="btn tg-button tg-button-outline" href="paquetes.html?destino=roma" aria-label="Ver paquetes para Roma">Ver paquetes <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col" id="bali" data-catalogo-tarjeta data-categoria="playa">
+                    <article class="card catalog-card h-100">
+                        <div class="catalog-card-media">
+                            <img class="card-img-top" src="img/bali-costa.webp" alt="Acantilados verdes y mar azul en Kelingking, Nusa Penida" width="900" height="600" loading="lazy">
+                            <span class="catalog-tag">Playa</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="catalog-country"><i class="bi bi-geo-alt" aria-hidden="true"></i> Indonesia</p>
+                            <h3 class="card-title">Bali</h3>
+                            <p class="card-text">Explora calas bajo los acantilados de Nusa Penida y atardeceres junto al Índico.</p>
+                            <a class="btn tg-button tg-button-outline" href="paquetes.html?destino=bali" aria-label="Ver paquetes para Bali">Ver paquetes <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col" id="madrid" data-catalogo-tarjeta data-categoria="cultural">
+                    <article class="card catalog-card h-100">
+                        <div class="catalog-card-media">
+                            <img class="card-img-top" src="img/madrid.webp" alt="Fachadas de la Plaza Mayor de Madrid" width="900" height="600" loading="lazy">
+                            <span class="catalog-tag">Cultural</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="catalog-country"><i class="bi bi-geo-alt" aria-hidden="true"></i> España</p>
+                            <h3 class="card-title">Madrid</h3>
+                            <p class="card-text">Visita el Prado y termina la tarde entre las terrazas de la Plaza Mayor.</p>
+                            <a class="btn tg-button tg-button-outline" href="paquetes.html?destino=madrid" aria-label="Ver paquetes para Madrid">Ver paquetes <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="catalog-empty" id="sin-destinos" hidden>
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <h3>No encontramos destinos</h3>
+                <p>Prueba con otro nombre o elige una categoría diferente.</p>
+                <button class="btn tg-button tg-button-outline" type="button" id="limpiar-filtros">Limpiar filtros</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4 footer-main">
+                <div class="col-12 col-md-5">
+                    <a class="wordmark" href="index.html">
+                        <span class="brand-mark"><i class="bi bi-airplane-fill" aria-hidden="true"></i></span>
+                        <span>Travel<span class="wordmark-accent">Go</span></span>
+                    </a>
+                    <p>Agencia de viajes ficticia con base en Ciudad de México.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h2>Explora</h2>
+                    <ul class="list-unstyled">
+                        <li><a href="destinos.html">Destinos</a></li>
+                        <li><a href="paquetes.html">Paquetes</a></li>
+                        <li><a href="reservaciones.html">Reservaciones</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h2>Contacto</h2>
+                    <address>
+                        <a href="mailto:hola@travelgo.example">hola@travelgo.example</a><br>
+                        Ciudad de México, México
+                    </address>
+                    <a href="contacto.html">Página de contacto</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <small>© TravelGo. Proyecto ficticio.</small>
+                <details class="photo-credits">
+                    <summary>Créditos fotográficos</summary>
+                    <ul class="list-unstyled">
+                        <li><a href="https://www.pexels.com/photo/drone-shot-of-the-amalfi-coast-in-italy-19900429/">Positano · Alain Garcia</a></li>
+                        <li><a href="https://www.pexels.com/photo/photograph-of-waves-at-a-beach-8437275/">Cancún · Tellez Erik</a></li>
+                        <li><a href="https://www.pexels.com/photo/clouds-around-eiffel-tower-11299566/">París · Mathias Reding</a></li>
+                        <li><a href="https://www.pexels.com/photo/tokyo-tower-illuminated-at-night-from-below-31405061/">Tokio · chienlung Huang</a></li>
+                        <li><a href="https://www.pexels.com/photo/lush-green-rice-terraces-in-bali-indonesia-35428411/">Bali · Tom Fisk</a></li>
+                        <li><a href="https://www.pexels.com/photo/seagull-flying-on-sea-shore-18647911/">Isla Mujeres · Denis Krempasky</a></li>
+                        <li><a href="https://www.pexels.com/photo/the-colosseum-rome-italy-15562413/">Roma · Görkem Özdemir</a></li>
+                        <li><a href="https://www.pexels.com/photo/kiyomizu-temple-in-kyoto-26946364/">Kioto · miyou_ 77</a></li>
+                        <li><a href="https://www.pexels.com/photo/rocks-by-the-sea-22912077/">Los Cabos · Jules Clark</a></li>
+                        <li><a href="https://www.pexels.com/photo/one-wtc-in-nyc-18388935/">Nueva York · Denil Dominic</a></li>
+                        <li><a href="https://www.pexels.com/photo/aerial-photography-of-a-beautiful-island-4239627/">Nusa Penida · alleksana</a></li>
+                        <li><a href="https://www.pexels.com/photo/plaza-mayor-in-madrid-spain-14366474/">Madrid · Luis Quintero</a></li>
+                    </ul>
+                    <a href="https://www.pexels.com/license/">Licencia de Pexels</a>
+                </details>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Consulta la información de TravelGo y prueba el formulario de contacto de la agencia.">
+    <title>Contacto | TravelGo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="travelgo-contact">
+    <a class="visually-hidden-focusable skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg container" aria-label="Navegación principal">
+            <a class="navbar-brand wordmark" href="index.html">
+                <span class="brand-mark"><i class="bi bi-airplane-fill" aria-hidden="true"></i></span>
+                <span>Travel<span class="wordmark-accent">Go</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Alternar menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu-principal">
+                <ul class="navbar-nav mx-lg-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="paquetes.html">Paquetes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reservaciones.html">Reservaciones</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="contacto.html">Contacto</a></li>
+                </ul>
+                <a class="btn tg-button tg-button-outline" href="index.html#buscador">Planea tu viaje <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container catalog-main" id="contenido">
+        <header class="catalog-intro">
+            <h1>Contacto</h1>
+            <p>¿Tienes dudas sobre un destino, un paquete o una reservación? Cuéntanos en qué podemos ayudarte.</p>
+        </header>
+
+        <div class="row g-4 g-xl-5 contact-layout">
+            <div class="col-12 col-lg-7">
+                <section class="contact-form-panel" aria-labelledby="titulo-formulario">
+                    <h2 id="titulo-formulario">Escríbenos</h2>
+                    <p class="contact-note">Simulación académica. El mensaje se valida en tu navegador.</p>
+
+                    <div class="alert alert-success" id="contacto-confirmacion" role="alert" tabindex="-1" hidden>
+                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                        <strong>Envío simulado correctamente.</strong> El formulario está listo para un nuevo mensaje.
+                    </div>
+
+                    <form id="formulario-contacto" method="post" novalidate hidden>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label" for="contacto-nombre">Nombre completo</label>
+                                <input class="form-control" type="text" id="contacto-nombre" name="nombre" autocomplete="name" aria-describedby="contacto-nombre-error" required>
+                                <div class="invalid-feedback" id="contacto-nombre-error">Escribe tu nombre completo.</div>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label" for="contacto-correo">Correo electrónico</label>
+                                <input class="form-control" type="email" id="contacto-correo" name="correo" autocomplete="email" aria-describedby="contacto-correo-error" required>
+                                <div class="invalid-feedback" id="contacto-correo-error">Escribe tu correo electrónico.</div>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label" for="contacto-telefono">Teléfono</label>
+                                <input class="form-control" type="tel" id="contacto-telefono" name="telefono" autocomplete="tel" aria-describedby="contacto-telefono-error" required>
+                                <div class="invalid-feedback" id="contacto-telefono-error">Escribe tu número de teléfono.</div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="contacto-asunto">Asunto</label>
+                                <input class="form-control" type="text" id="contacto-asunto" name="asunto" aria-describedby="contacto-asunto-error" required>
+                                <div class="invalid-feedback" id="contacto-asunto-error">Indica el asunto de tu consulta.</div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="contacto-mensaje">Mensaje</label>
+                                <textarea class="form-control" id="contacto-mensaje" name="mensaje" rows="5" aria-describedby="contacto-mensaje-error" required></textarea>
+                                <div class="invalid-feedback" id="contacto-mensaje-error">Escribe tu mensaje.</div>
+                            </div>
+                        </div>
+
+                        <button class="btn tg-button tg-button-accent contact-submit" type="submit">Enviar mensaje <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+                    </form>
+                    <noscript><p>Activa JavaScript para probar el formulario de contacto.</p></noscript>
+                </section>
+            </div>
+
+            <div class="col-12 col-lg-5">
+                <aside class="contact-info" aria-labelledby="titulo-agencia">
+                    <img class="contact-info-photo" src="img/cancun.webp" alt="" width="950" height="633">
+                    <div class="contact-info-body">
+                        <h2 id="titulo-agencia">Información de la agencia</h2>
+                        <p>Datos ficticios de TravelGo</p>
+                        <dl class="contact-details">
+                            <div>
+                                <dt><i class="bi bi-geo-alt" aria-hidden="true"></i> Dirección</dt>
+                                <dd><address>Paseo de los Viajeros 120, Col. Horizonte<br>Ciudad de México, México</address></dd>
+                            </div>
+                            <div>
+                                <dt><i class="bi bi-telephone" aria-hidden="true"></i> Teléfono</dt>
+                                <dd>+52 55 0000 0148</dd>
+                            </div>
+                            <div>
+                                <dt><i class="bi bi-envelope" aria-hidden="true"></i> Correo electrónico</dt>
+                                <dd>hola@travelgo.example</dd>
+                            </div>
+                            <div>
+                                <dt><i class="bi bi-clock" aria-hidden="true"></i> Horarios de atención</dt>
+                                <dd>Lunes a viernes, de 9:00 a 18:00<br>Sábado, de 10:00 a 14:00</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4 footer-main">
+                <div class="col-12 col-md-5">
+                    <a class="wordmark" href="index.html">
+                        <span class="brand-mark"><i class="bi bi-airplane-fill" aria-hidden="true"></i></span>
+                        <span>Travel<span class="wordmark-accent">Go</span></span>
+                    </a>
+                    <p>Agencia de viajes ficticia con base en Ciudad de México.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h2>Explora</h2>
+                    <ul class="list-unstyled">
+                        <li><a href="destinos.html">Destinos</a></li>
+                        <li><a href="paquetes.html">Paquetes</a></li>
+                        <li><a href="reservaciones.html">Reservaciones</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h2>Contacto</h2>
+                    <address>
+                        <a href="mailto:hola@travelgo.example">hola@travelgo.example</a><br>
+                        Ciudad de México, México
+                    </address>
+                    <a href="contacto.html">Página de contacto</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <small>© TravelGo. Proyecto ficticio.</small>
+                <details class="photo-credits">
+                    <summary>Créditos fotográficos</summary>
+                    <ul class="list-unstyled">
+                        <li><a href="https://www.pexels.com/photo/drone-shot-of-the-amalfi-coast-in-italy-19900429/">Positano · Alain Garcia</a></li>
+                        <li><a href="https://www.pexels.com/photo/photograph-of-waves-at-a-beach-8437275/">Cancún · Tellez Erik</a></li>
+                        <li><a href="https://www.pexels.com/photo/clouds-around-eiffel-tower-11299566/">París · Mathias Reding</a></li>
+                        <li><a href="https://www.pexels.com/photo/tokyo-tower-illuminated-at-night-from-below-31405061/">Tokio · chienlung Huang</a></li>
+                        <li><a href="https://www.pexels.com/photo/lush-green-rice-terraces-in-bali-indonesia-35428411/">Bali · Tom Fisk</a></li>
+                        <li><a href="https://www.pexels.com/photo/seagull-flying-on-sea-shore-18647911/">Isla Mujeres · Denis Krempasky</a></li>
+                        <li><a href="https://www.pexels.com/photo/the-colosseum-rome-italy-15562413/">Roma · Görkem Özdemir</a></li>
+                        <li><a href="https://www.pexels.com/photo/kiyomizu-temple-in-kyoto-26946364/">Kioto · miyou_ 77</a></li>
+                        <li><a href="https://www.pexels.com/photo/rocks-by-the-sea-22912077/">Los Cabos · Jules Clark</a></li>
+                        <li><a href="https://www.pexels.com/photo/one-wtc-in-nyc-18388935/">Nueva York · Denil Dominic</a></li>
+                        <li><a href="https://www.pexels.com/photo/aerial-photography-of-a-beautiful-island-4239627/">Nusa Penida · alleksana</a></li>
+                        <li><a href="https://www.pexels.com/photo/plaza-mayor-in-madrid-spain-14366474/">Madrid · Luis Quintero</a></li>
+                    </ul>
+                    <a href="https://www.pexels.com/license/">Licencia de Pexels</a>
+                </details>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>

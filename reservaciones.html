@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Simula una reservación en TravelGo y consulta el costo total de tu viaje.">
+    <title>Reservaciones | TravelGo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="travelgo-booking">
+    <a class="visually-hidden-focusable skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg container" aria-label="Navegación principal">
+            <a class="navbar-brand wordmark" href="index.html">
+                <span class="brand-mark"><i class="bi bi-airplane-fill" aria-hidden="true"></i></span>
+                <span>Travel<span class="wordmark-accent">Go</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Alternar menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu-principal">
+                <ul class="navbar-nav mx-lg-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="paquetes.html">Paquetes</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="reservaciones.html">Reservaciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+                <a class="btn tg-button tg-button-outline" href="index.html#buscador">Planea tu viaje <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container catalog-main" id="contenido" data-reservaciones>
+        <header class="catalog-intro">
+            <h1>Reservaciones</h1>
+            <p>Elige tu paquete, indica quiénes viajan y revisa el total antes de confirmar.</p>
+        </header>
+
+        <div class="row g-4 g-xl-5 booking-layout" data-reservacion-interfaz hidden>
+            <div class="col-12 col-lg-7">
+                <section class="booking-form-panel" aria-labelledby="titulo-formulario">
+                    <h2 id="titulo-formulario">Datos de la reservación</h2>
+                    <p class="booking-note">Simulación académica. No se envían tus datos ni se realiza ningún cobro.</p>
+
+                    <div class="alert alert-success" id="confirmacion-reserva" role="alert" tabindex="-1" hidden>
+                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                        <strong>Solicitud simulada confirmada.</strong> Tu resumen sigue disponible para revisión.
+                    </div>
+
+                    <form id="formulario-reserva" method="post" novalidate>
+                        <fieldset class="booking-group">
+                            <legend>Datos de contacto</legend>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label" for="nombre">Nombre completo</label>
+                                    <input class="form-control" id="nombre" name="nombre" type="text" autocomplete="name" aria-describedby="nombre-error" required>
+                                    <div class="invalid-feedback" id="nombre-error">Escribe tu nombre completo.</div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label" for="correo">Correo electrónico</label>
+                                    <input class="form-control" id="correo" name="correo" type="email" autocomplete="email" aria-describedby="correo-error" required>
+                                    <div class="invalid-feedback" id="correo-error">Escribe un correo electrónico válido.</div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label" for="telefono">Teléfono</label>
+                                    <input class="form-control" id="telefono" name="telefono" type="tel" autocomplete="tel" aria-describedby="telefono-error" required>
+                                    <div class="invalid-feedback" id="telefono-error">Escribe un teléfono de 7 a 15 dígitos. Puedes incluir el prefijo internacional.</div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="booking-group">
+                            <legend>Detalles del viaje</legend>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label" for="paquete">Paquete turístico</label>
+                                    <select class="form-select" id="paquete" name="paquete" aria-describedby="paquete-error" required>
+                                        <option value="">Selecciona un paquete</option>
+                                    </select>
+                                    <div class="invalid-feedback" id="paquete-error">Selecciona un paquete turístico.</div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label" for="fecha">Fecha de viaje</label>
+                                    <input class="form-control" id="fecha" name="fecha" type="date" aria-describedby="fecha-error" required>
+                                    <div class="invalid-feedback" id="fecha-error">Elige una fecha a partir de hoy.</div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label" for="personas">Número de personas</label>
+                                    <input class="form-control" id="personas" name="personas" type="number" inputmode="numeric" min="1" step="1" value="1" aria-describedby="personas-error" required>
+                                    <div class="invalid-feedback" id="personas-error">Escribe un número entero de personas que permita calcular el total, desde 1.</div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <button class="btn tg-button tg-button-accent booking-submit" type="submit">Confirmar solicitud <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+                    </form>
+                </section>
+            </div>
+
+            <div class="col-12 col-lg-5">
+                <aside class="booking-summary" aria-labelledby="titulo-resumen">
+                    <img class="booking-summary-photo" src="img/costa-amalfitana.webp" alt="" width="1920" height="1080">
+                    <div class="booking-summary-body">
+                        <h2 id="titulo-resumen">Resumen de reservación</h2>
+                        <dl class="booking-details">
+                            <div><dt><i class="bi bi-suitcase2" aria-hidden="true"></i> Paquete</dt><dd data-resumen-paquete>Por seleccionar</dd></div>
+                            <div><dt><i class="bi bi-calendar3" aria-hidden="true"></i> Fecha de viaje</dt><dd data-resumen-fecha>Por seleccionar</dd></div>
+                            <div><dt><i class="bi bi-people" aria-hidden="true"></i> Viajeros</dt><dd data-resumen-personas>1</dd></div>
+                            <div><dt><i class="bi bi-tag" aria-hidden="true"></i> Precio por persona</dt><dd data-resumen-precio>—</dd></div>
+                            <div data-resumen-promocion hidden><dt><i class="bi bi-percent" aria-hidden="true"></i> Promoción aplicada</dt><dd></dd></div>
+                        </dl>
+                        <div class="booking-total">
+                            <label for="total-reserva">Total estimado</label>
+                            <output id="total-reserva" for="paquete personas">—</output>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+        <noscript><p>Activa JavaScript para simular una reservación.</p></noscript>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4 footer-main">
+                <div class="col-12 col-md-5">
+                    <a class="wordmark" href="index.html">
+                        <span class="brand-mark"><i class="bi bi-airplane-fill" aria-hidden="true"></i></span>
+                        <span>Travel<span class="wordmark-accent">Go</span></span>
+                    </a>
+                    <p>Agencia de viajes ficticia con base en Ciudad de México.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h2>Explora</h2>
+                    <ul class="list-unstyled">
+                        <li><a href="destinos.html">Destinos</a></li>
+                        <li><a href="paquetes.html">Paquetes</a></li>
+                        <li><a href="reservaciones.html">Reservaciones</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h2>Contacto</h2>
+                    <address>
+                        <a href="mailto:hola@travelgo.example">hola@travelgo.example</a><br>
+                        Ciudad de México, México
+                    </address>
+                    <a href="contacto.html">Página de contacto</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <small>© TravelGo. Proyecto ficticio.</small>
+                <details class="photo-credits">
+                    <summary>Créditos fotográficos</summary>
+                    <ul class="list-unstyled">
+                        <li><a href="https://www.pexels.com/photo/drone-shot-of-the-amalfi-coast-in-italy-19900429/">Positano · Alain Garcia</a></li>
+                        <li><a href="https://www.pexels.com/photo/photograph-of-waves-at-a-beach-8437275/">Cancún · Tellez Erik</a></li>
+                        <li><a href="https://www.pexels.com/photo/clouds-around-eiffel-tower-11299566/">París · Mathias Reding</a></li>
+                        <li><a href="https://www.pexels.com/photo/tokyo-tower-illuminated-at-night-from-below-31405061/">Tokio · chienlung Huang</a></li>
+                        <li><a href="https://www.pexels.com/photo/lush-green-rice-terraces-in-bali-indonesia-35428411/">Bali · Tom Fisk</a></li>
+                        <li><a href="https://www.pexels.com/photo/seagull-flying-on-sea-shore-18647911/">Isla Mujeres · Denis Krempasky</a></li>
+                        <li><a href="https://www.pexels.com/photo/the-colosseum-rome-italy-15562413/">Roma · Görkem Özdemir</a></li>
+                        <li><a href="https://www.pexels.com/photo/kiyomizu-temple-in-kyoto-26946364/">Kioto · miyou_ 77</a></li>
+                        <li><a href="https://www.pexels.com/photo/rocks-by-the-sea-22912077/">Los Cabos · Jules Clark</a></li>
+                        <li><a href="https://www.pexels.com/photo/one-wtc-in-nyc-18388935/">Nueva York · Denil Dominic</a></li>
+                        <li><a href="https://www.pexels.com/photo/aerial-photography-of-a-beautiful-island-4239627/">Nusa Penida · alleksana</a></li>
+                        <li><a href="https://www.pexels.com/photo/plaza-mayor-in-madrid-spain-14366474/">Madrid · Luis Quintero</a></li>
+                    </ul>
+                    <a href="https://www.pexels.com/license/">Licencia de Pexels</a>
+                </details>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>
